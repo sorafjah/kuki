@@ -1,0 +1,11 @@
+// 音はすべて Web Audio で合成する
+let ac = null, out = null; export const sfx = { on: true };
+export function wake() { try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = sfx.on ? .5 : 0; out.connect(ac.destination); } if (ac.state !== 'running') ac.resume(); } catch (e) { ac = null; } }
+export function setOn(v) { sfx.on = v; if (out) out.gain.setTargetAtTime(v ? .5 : 0, ac.currentTime, .05); }
+function tone(f, t, len, vol, type = 'sine', f2) { const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + t; o.type = type; o.frequency.setValueAtTime(f, s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + len); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(vol, s + .008); g.gain.exponentialRampToValueAtTime(.0001, s + len); o.connect(g).connect(out); o.start(s); o.stop(s + len + .02); }
+function noise(len, f0, f1, vol) { const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 1.5; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime; s.buffer = b; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.value = vol; s.connect(f).connect(g).connect(out); s.start(); }
+const S = {
+  tap: () => tone(600, 0, .08, .18, 'triangle'), step: () => [660, 880].forEach((f, i) => tone(f, i * .07, .2, .15, 'triangle')), cut: () => { noise(.28, 5200, 900, .5); tone(210, .05, .12, .14, 'triangle', 110); }, drop: () => { tone(700, 0, .12, .16, 'sine', 1250); tone(950, .1, .12, .12, 'sine', 1600); }, water: () => { for (let i = 0; i < 5; i++) tone(420 + 90 * i, i * .09, .14, .1, 'sine', 800 + 120 * i); }, arrive: () => [784, 1047].forEach((f, i) => tone(f, i * .09, .3, .16, 'triangle')),
+  good: () => [659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .08, .4, .2, 'triangle')), hmm: () => { tone(440, 0, .2, .18); tone(392, .16, .3, .18); }, end: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .11, .4, .2, 'triangle')),
+};
+export function play(k) { if (!sfx.on || !ac || ac.state !== 'running') return; try { S[k](); } catch (e) { /* 音が出なくても続ける */ } }

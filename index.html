@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>茎の中の通り道｜道管と師管を、切って確かめる</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="description" content="植物の茎を輪切り・縦切りにして、道管と師管の場所と役割を確かめる中学理科の3D教材。">
+<meta name="theme-color" content="#e9efdf">
+<meta property="og:type" content="website"><meta property="og:title" content="茎の中の通り道"><meta property="og:description" content="植物の茎を輪切り・縦切りにして、道管と師管の場所と役割を確かめる中学理科の3D教材。">
+<meta property="og:url" content="https://sorafjah.github.io/kuki/"><meta property="og:image" content="https://sorafjah.github.io/kuki/ogp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5c3a'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e6f2c8'/%3E%3Cg fill='%231769d2'%3E%3Ccircle cx='16' cy='9.500' r='2.300'/%3E%3Ccircle cx='22.500' cy='16' r='2.300'/%3E%3Ccircle cx='16' cy='22.500' r='2.300'/%3E%3Ccircle cx='9.500' cy='16' r='2.300'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=20261224">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<!-- build 2026-12-24 -->
+<div id="app">
+  <header id="bar">
+    <button id="back" class="hb" aria-label="もどる"></button>
+    <div id="now" role="status" aria-live="polite"><b>いま</b><span></span></div>
+    <button id="ruby" class="hb txt" aria-pressed="true"><i>ふりがな</i><em></em></button>
+    <button id="mute" class="hb" aria-label="音"></button>
+    <button id="help" class="hb" aria-label="説明をもう一度見る">？</button>
+  </header>
+  <main id="play">
+    <div id="stage"><div id="inset" hidden></div><div id="hint" hidden></div><div id="toast" role="status"></div></div>
+    <section id="panel"></section>
+  </main>
+  <div id="ver"></div>
+</div>
+<div id="intro" hidden></div>
+<div id="boot"><p>じゅんびしています…</p></div>
+<script>
+// 読みこめなかったときに、止まったように見せない
+window.addEventListener('error',function(e){if(!window.__game){document.getElementById('boot').innerHTML='<p>読みこめませんでした。<br>インターネットにつながっているか確かめて、もう一度ひらいてください。</p>';}},true);
+</script>
+<script type="module" src="js/main.js?v=20261224"></script>
+</body>
+</html>
